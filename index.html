@@ -662,15 +662,35 @@
             </form>
         </div>
     </div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         // Dados com estrutura por mês
         let allData = {};
         let currentMonth = null;
+const SUPABASE_URL = 'https://okfrnkximrbhztzafunu.supabase.co';
 
-        const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-                          'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9rZnJua3hpbXJiaHp0emFmdW51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyNjM1MzQsImV4cCI6MjEwMDgzOTUzNH0.FP8Gn3u6wtxIcorrkxLMYGofRD6ZcFtNQYOdDf9P2qc';
 
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+const monthNames = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril',
+    'Maio', 'Junho', 'Julho', 'Agosto',
+    'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+];
+async function testarSupabase() {
+    const { data, error } = await supabase
+        .from('dashboard_data')
+        .select('*');
+
+    console.log(data);
+    console.log(error);
+}
+
+testarSupabase();
         // Inicializar estrutura de dados
         function initializeMonthData(monthKey) {
             if (!allData[monthKey]) {
